@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mapa de impacto · MyGardenVerse{% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-sA+q5ms5FDMfPR9hYtTVbh3m5CkHqHapc38RZf5S9mM="
+  crossorigin=""
+/>
+{% endblock %}
+{% block content %}
+<div class="row align-items-center mb-4">
+  <div class="col-lg-5">
+    <h1>Mapa de Impacto</h1>
+    <p class="text-muted">
+      Visualiza los corredores verdes activos, su huella regenerativa y la densidad de jardines colaborativos
+      por zona.
+    </p>
+    <ul class="list-unstyled">
+      <li>• Cada marcador representa un nodo de jardines conectados.</li>
+      <li>• El color indica la densidad de espacios activos.</li>
+      <li>• Los datos se actualizan en tiempo real con los registros de la comunidad.</li>
+    </ul>
+  </div>
+  <div class="col-lg-7">
+    <div id="impact-map" class="map"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-sA+e2atJTBd4RgxG0u/GzLr0X3yGL6ZvQ7C+3Yr3qXI="
+  crossorigin=""
+></script>
+<script src="{{ url_for('static', filename='js/impact-map.js') }}"></script>
+{% endblock %}
+

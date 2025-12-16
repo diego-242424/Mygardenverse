@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada · MyGardenVerse{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4">404</h1>
+  <p class="lead">La ruta que buscaste no forma parte del corredor verde.</p>
+  <a href="{{ url_for('dashboard') if current_user else url_for('auth') }}" class="btn btn-forest">
+    Volver al jardín
+  </a>
+</div>
+{% endblock %}
+

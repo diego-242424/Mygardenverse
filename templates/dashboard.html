@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Mi jardín · MyGardenVerse{% endblock %}
+{% block content %}
+<div class="row gy-4">
+  <div class="col-12">
+    <div class="hero-card p-4">
+      <h1 class="mb-2">Bienvenida/o a tu jardín inteligente</h1>
+      <p class="text-muted mb-0">Monitorea métricas ambientales, cuida tus plantas y comparte tu impacto.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-3 col-md-6">
+    <div class="metric-card">
+      <small>CO₂ capturado</small>
+      <h2>{{ data.co2_sequestered }} kg</h2>
+      <p class="text-muted">Convertido en oxígeno por tu bioma.</p>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="metric-card">
+      <small>Oxígeno generado</small>
+      <h2>{{ data.oxygen_generated }} kg</h2>
+      <p class="text-muted">Respirado por 12 familias este mes.</p>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="metric-card">
+      <small>Agua regenerada</small>
+      <h2>{{ data.water_saved }} L</h2>
+      <p class="text-muted">Capturada mediante jardines de lluvia.</p>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6">
+    <div class="metric-card">
+      <small>Índice de biodiversidad</small>
+      <h2>{{ (data.biodiversity_index * 100)|round(0) }}%</h2>
+      <p class="text-muted">Objetivo: +5% para fin de mes.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4 class="mb-0">Salud de plantas registradas</h4>
+          <button class="btn btn-sm btn-outline-forest" data-bs-toggle="modal" data-bs-target="#addPlant">
+            Registrar planta
+          </button>
+        </div>
+        <div class="list-group list-group-flush">
+          {% for plant in data.plants %}
+          <div class="list-group-item px-0">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h5 class="mb-1">{{ plant.name }}</h5>
+                <p class="text-muted mb-1">{{ plant.status }}</p>
+                <small>Humedad: {{ plant.soil_moisture }}% · Sol: {{ plant.sun_hours }}h</small>
+              </div>
+              <span class="badge rounded-pill text-bg-success-subtle">IA saludable</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <h4>Acciones recomendadas hoy</h4>
+        <ul class="list-unstyled mb-4">
+          <li>• Nebulizar el jardín vertical para evitar estrés hídrico.</li>
+          <li>• Activar modo sombra parcial para los tomates.</li>
+          <li>• Compartir el avance del corredor polinizador.</li>
+        </ul>
+        <form id="care-action">
+          <div class="mb-3">
+            <label class="form-label">Acción ejecutada</label>
+            <select class="form-select" name="action" required>
+              <option value="">Selecciona una acción</option>
+              <option value="riego">Riego regenerativo</option>
+              <option value="poda">Poda consciente</option>
+              <option value="compost">Compost activo</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Notas</label>
+            <textarea class="form-control" rows="3" name="note" placeholder="Observaciones, alertas o aprendizajes"></textarea>
+          </div>
+          <button class="btn btn-forest w-100">Registrar</button>
+          <p class="small text-success mt-3 d-none" id="action-success">Acción registrada y compartida con tu equipo.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="addPlant" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Registrar nueva planta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Nombre botánico o común</label>
+            <input class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nivel de luz ideal</label>
+            <select class="form-select">
+              <option>Sombra</option>
+              <option>Semisombra</option>
+              <option>Sol pleno</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Frecuencia de riego</label>
+            <input type="text" class="form-control" />
+          </div>
+          <button type="button" class="btn btn-forest w-100" data-bs-dismiss="modal">Guardar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Marketplace verde · MyGardenVerse{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="mb-0">Marketplace Verde</h1>
+    <p class="text-muted">Servicios regenerativos y productos sostenibles de la comunidad.</p>
+  </div>
+  <button class="btn btn-outline-forest" data-bs-toggle="modal" data-bs-target="#shareListing">
+    Ofrecer servicio o producto
+  </button>
+</div>
+
+<div class="row gy-4">
+  {% for item in listings %}
+  <div class="col-md-4">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="badge text-bg-success-subtle">{{ item.type }}</span>
+          <span class="fw-semibold text-forest">${{ '%.0f'|format(item.price) }}</span>
+        </div>
+        <h4>{{ item.name }}</h4>
+        <p class="text-muted">{{ item.description }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-muted">Por {{ item.provider }}</small>
+          <button class="btn btn-sm btn-forest">Contactar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="modal fade" id="shareListing" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Publica tu oferta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Nombre de la oferta</label>
+            <input class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tipo</label>
+            <select class="form-select">
+              <option>Servicio</option>
+              <option>Producto</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Precio estimado</label>
+            <input type="number" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control" rows="3"></textarea>
+          </div>
+          <button type="button" class="btn btn-forest w-100" data-bs-dismiss="modal">Guardar idea</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

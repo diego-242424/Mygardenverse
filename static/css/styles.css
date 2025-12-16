@@ -1,0 +1,86 @@
+:root {
+  --forest: #0e8a67;
+  --forest-dark: #0a5b44;
+  --forest-light: #c8f3e5;
+  --sand: #f5efe6;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f7fbf6;
+}
+
+.bg-gradient {
+  background: radial-gradient(circle at top, #eafbf4, #f7fbf6 60%);
+}
+
+.bg-forest {
+  background-color: var(--forest);
+}
+
+.btn-forest {
+  background-color: var(--forest);
+  color: #fff;
+  border: none;
+}
+
+.btn-forest:hover {
+  background-color: var(--forest-dark);
+  color: #fff;
+}
+
+.btn-outline-forest {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.btn-outline-forest:hover {
+  background-color: var(--forest);
+  color: #fff;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(14, 138, 103, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 45px -25px rgba(31, 111, 90, 0.45);
+}
+
+.hero-card {
+  background: linear-gradient(120deg, #0e8a67, #1cb598);
+  color: white;
+  border-radius: 1.5rem;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px -15px rgba(14, 138, 103, 0.45);
+}
+
+.post-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.map {
+  width: 100%;
+  min-height: 380px;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -12px rgba(13, 74, 51, 0.35);
+}
+
+.text-forest {
+  color: var(--forest);
+}
+

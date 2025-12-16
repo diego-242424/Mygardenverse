@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Foro vivo · MyGardenVerse{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="mb-0">Foro Vivo</h1>
+    <p class="text-muted">Comparte avances, fotos y aprendizajes con la comunidad.</p>
+  </div>
+  <button class="btn btn-forest" data-bs-toggle="collapse" data-bs-target="#create-post">
+    Compartir historia
+  </button>
+</div>
+
+<div class="collapse mb-4" id="create-post">
+  <div class="card glass-card">
+    <div class="card-body">
+      <form method="post">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Título</label>
+            <input class="form-control" name="title" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Foto (URL)</label>
+            <input class="form-control" name="photo" placeholder="https://..." />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Historia</label>
+            <textarea class="form-control" name="summary" rows="3" required></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Etiquetas (separadas por coma)</label>
+            <input class="form-control" name="tags" placeholder="huerta, sensores, compost" />
+          </div>
+          <div class="col-12 text-end">
+            <button class="btn btn-outline-forest">Publicar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="row gy-4">
+  {% for post in posts %}
+  <div class="col-md-6">
+    <article class="card post-card h-100">
+      {% if post.photo %}
+      <img src="{{ post.photo }}" class="card-img-top" alt="post image" />
+      {% endif %}
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <small class="text-muted d-block">{{ post.created_at.strftime('%d %b %Y · %H:%M') }}</small>
+            <span class="fw-semibold">{{ post.author }}</span>
+          </div>
+          <span class="badge bg-success-subtle text-success">{{ post.likes }} ♥</span>
+        </div>
+        <h5>{{ post.title }}</h5>
+        <p class="text-muted">{{ post.summary }}</p>
+        {% if post.tags %}
+        <div class="d-flex gap-2 flex-wrap">
+          {% for tag in post.tags %}
+          <span class="badge rounded-pill text-bg-success-subtle">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+  {% else %}
+  <p class="text-muted">Aún no hay publicaciones. ¡Sé la primera persona en inspirar!</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
